@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using api.Dtos.Account;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,10 +13,12 @@ namespace api.Controllers
     public class AccountController : ControllerBase
     {
         private readonly UserManager<api.Models.AppUser> _userManager;
+        private readonly api.Interfaces.ITokenService _tokenService;
 
-        public AccountController(UserManager<api.Models.AppUser> userManager)
+        public AccountController(UserManager<api.Models.AppUser> userManager, api.Interfaces.ITokenService tokenService)
         {
             _userManager = userManager;
+            _tokenService = tokenService;
         }
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] Dtos.Account.RegisterRequestDto registerRequest)
@@ -45,11 +48,16 @@ namespace api.Controllers
                     }
                     else
                     {
-                        return Ok(new { Message = "User registered successfully." });
+                        new NewUserDto
+                        {
+                            UserName = user.UserName,
+                            Email = user.Email,
+                            token = _tokenService.CreateToken(user)
+                        };
                     }
                 }
                 {
-                    return BadRequest(result.Errors);
+                    return BadRequest(result. Errors);
                 }
         
                 
