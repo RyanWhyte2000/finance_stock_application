@@ -16,24 +16,34 @@ namespace api.Repository
         {
             _context = context;
         }
-        public Task<Portfolio> CreatePortfolio(Portfolio portfolio)
+        public async Task<Portfolio> CreatePortfolio(Portfolio portfolio)
         {
-            throw new NotImplementedException();
+            await _context.Portfolios.AddAsync(portfolio);
+            await _context.SaveChangesAsync();
+            return portfolio;
         }
 
-        public Task<Portfolio> DeletePortfolio(int id)
+        public async Task<Portfolio> DeletePortfolio(int id)
         {
-            throw new NotImplementedException();
+            var portfolio = await _context.Portfolios.FirstOrDefaultAsync(p => p.StockId == id);
+            if (portfolio == null)
+            {
+                return null;
+            }
+        
+            _context.Portfolios.Remove(portfolio);
+            await _context.SaveChangesAsync();
+            return portfolio;
         }
 
-        public Task<Portfolio> GetPortfolioById(int id)
+        public async Task<Portfolio> GetPortfolioById(int id)
         {
-            throw new NotImplementedException();
+            return await _context.Portfolios.FirstOrDefaultAsync(p => p.Id == id);
         }
 
-        public Task<List<Portfolio>> GetPortfoliosByUserId(string userId)
+        public async Task<List<Portfolio>> GetPortfoliosByUserId(string userId)
         {
-            throw new NotImplementedException();
+            return await _context.Portfolios.Where(p => p.AppUserId == userId).ToListAsync();
         }
 
         public async Task<List<Stock>> GetUserPortfolio(AppUser user)

@@ -18,5 +18,7 @@ namespace api.Interfaces
 
         Task<bool> StockExistsAsync(int id);
 
+        Task<Stock?> GetStocksBySymbolAsync(string symbol);
+
     }
 }
