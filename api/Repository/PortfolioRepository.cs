@@ -23,9 +23,9 @@ namespace api.Repository
             return portfolio;
         }
 
-        public async Task<Portfolio> DeletePortfolio(int id)
+        public async Task<Portfolio> DeletePortfolio(AppUser user, string symbol)
         {
-            var portfolio = await _context.Portfolios.FirstOrDefaultAsync(p => p.StockId == id);
+            var portfolio = await _context.Portfolios.FirstOrDefaultAsync(p => p.AppUserId == user.Id && p.Stock.Symbol == symbol);
             if (portfolio == null)
             {
                 return null;
@@ -36,10 +36,7 @@ namespace api.Repository
             return portfolio;
         }
 
-        public async Task<Portfolio> GetPortfolioById(int id)
-        {
-            return await _context.Portfolios.FirstOrDefaultAsync(p => p.Id == id);
-        }
+       
 
         public async Task<List<Portfolio>> GetPortfoliosByUserId(string userId)
         {

@@ -8,12 +8,10 @@ namespace api.Interfaces
 {
     public interface IPortfolioRepository
     {
-        Task<api.Models.Portfolio> GetPortfolioById(int id);
         Task<List<api.Models.Stock>> GetUserPortfolio(AppUser user);
 
         Task<api.Models.Portfolio> CreatePortfolio(api.Models.Portfolio portfolio);
-        Task<api.Models.Portfolio> UpdatePortfolio(int id, api.Models.Portfolio portfolio);
-        Task<api.Models.Portfolio> DeletePortfolio(int id); 
+        Task<api.Models.Portfolio> DeletePortfolio(AppUser user, string symbol); 
         
         Task<List<api.Models.Portfolio>> GetPortfoliosByUserId(string userId);
     }
