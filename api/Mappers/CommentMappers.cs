@@ -17,7 +17,8 @@ namespace api.Mappers
                 Title = commentModel.Title,
                 CreatedOn = commentModel.CreatedOn,
                 Content = commentModel.Content,
-                StockId = commentModel.StockId
+                StockId = commentModel.StockId,
+                CreatedBy = commentModel.AppUser.UserName
             };
         }
 
